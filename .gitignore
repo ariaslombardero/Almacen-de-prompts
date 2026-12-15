@@ -1,0 +1,24 @@
+# Dependencias y compilación
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Variables de entorno
+.env
+.env.*
+
+# Configuración local de Claude Code y Vercel
+.claude/
+.vercel/
+
+# Pruebas y documentos de trabajo locales
+pruebas/
+INFORME_ANALISIS.md
