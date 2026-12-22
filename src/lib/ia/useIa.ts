@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { ConfigIa } from './tipos';
+import { NOMBRE_PROVEEDOR, type ConfigIa } from './tipos';
 
 // Configuración de IA en el navegador: sessionStorage por defecto (se borra al cerrar la pestaña)
 // o localStorage si el usuario marca «Recordar». La lectura y escritura pueden fallar (navegación privada).
@@ -13,7 +13,11 @@ function leer(): { config: ConfigIa | null; recordar: boolean } {
   ] as const) {
     try {
       const v = almacen().getItem(CLAVE);
-      if (v) return { config: JSON.parse(v), recordar };
+      if (!v) continue;
+      const config = JSON.parse(v);
+      if (config?.proveedor in NOMBRE_PROVEEDOR) return { config, recordar };
+      // Un proveedor que esta versión no ofrece: se borra, con su clave
+      almacen().removeItem(CLAVE);
     } catch {
       // almacenamiento no disponible
     }

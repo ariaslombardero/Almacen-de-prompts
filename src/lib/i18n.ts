@@ -1,6 +1,7 @@
 // Textos de la interfaz en gallego y castellano, y contenido de la «Guía de uso».
 import type { Area, Idioma } from './tipos';
 import type { Comprobacion, TipoDato } from './revision';
+import { MARCA } from '../marca';
 
 export type { Idioma };
 
@@ -8,12 +9,13 @@ const fecha = (iso: string, gl: boolean) => new Date(iso).toLocaleDateString(gl 
 
 export function textos(idioma: Idioma) {
   const gl = idioma === 'gallego';
+  const biblio = MARCA.biblioteca[idioma];
   const n = (num: number, uno: string, varios: string) => `${num.toLocaleString(gl ? 'gl-ES' : 'es-ES')} ${num === 1 ? uno : varios}`;
 
   return {
     gl,
-    titulo: 'Almacén de Prompts',
-    subtitulo: gl ? 'Biblioteca de prompts para a Administración' : 'Biblioteca de prompts para la Administración',
+    titulo: MARCA.aplicacion,
+    subtitulo: MARCA.subtitulo[idioma],
     idiomaAria: gl ? 'Idioma da aplicación' : 'Idioma de la aplicación',
     guia: 'Guía de uso',
     cerrar: gl ? 'Pechar' : 'Cerrar',
@@ -23,12 +25,12 @@ export function textos(idioma: Idioma) {
 
     bienvenidaTitulo: gl ? 'Que fai esta aplicación?' : '¿Qué hace esta aplicación?',
     bienvenidaTexto: gl
-      ? 'Reúne prompts listos para usar con ChatGPT, Gemini, Claude, Copilot ou calquera outra IA no traballo da Administración. Busca un na Biblioteca MencIA ou crea os teus, cubre os seus datos e cópiao. Se configuras un modelo de IA, tamén podes probalos e melloralos aquí. Os teus prompts gárdanse só neste navegador.'
-      : 'Reúne prompts listos para usar con ChatGPT, Gemini, Claude, Copilot o cualquier otra IA en el trabajo de la Administración. Busca uno en la Biblioteca MencIA o crea los tuyos, rellena sus datos y cópialo. Si configuras un modelo de IA, también puedes probarlos y mejorarlos aquí. Tus prompts se guardan solo en este navegador.',
+      ? `Reúne prompts listos para usar con ChatGPT, Gemini, Claude, Copilot ou calquera outra IA no traballo da Administración. Busca un na ${biblio} ou crea os teus, cubre os seus datos e cópiao. Se configuras un modelo de IA, tamén podes probalos e melloralos aquí. Os teus prompts gárdanse só neste navegador.`
+      : `Reúne prompts listos para usar con ChatGPT, Gemini, Claude, Copilot o cualquier otra IA en el trabajo de la Administración. Busca uno en la ${biblio} o crea los tuyos, rellena sus datos y cópialo. Si configuras un modelo de IA, también puedes probarlos y mejorarlos aquí. Tus prompts se guardan solo en este navegador.`,
 
     // Colecciones y filtros
     colecciones: {
-      biblioteca: 'Biblioteca MencIA',
+      biblioteca: biblio,
       mios: gl ? 'Os meus prompts' : 'Mis prompts',
       favoritos: 'Favoritos',
       recientes: gl ? 'Recentes' : 'Recientes',
@@ -75,8 +77,8 @@ export function textos(idioma: Idioma) {
     vacio: {
       busqueda: gl ? 'Ningún prompt coincide coa busca.' : 'Ningún prompt coincide con la búsqueda.',
       mios: gl
-        ? 'Aínda non tes prompts propios. Crea un novo ou copia un da Biblioteca MencIA para adaptalo.'
-        : 'Aún no tienes prompts propios. Crea uno nuevo o copia uno de la Biblioteca MencIA para adaptarlo.',
+        ? `Aínda non tes prompts propios. Crea un novo ou copia un da ${biblio} para adaptalo.`
+        : `Aún no tienes prompts propios. Crea uno nuevo o copia uno de la ${biblio} para adaptarlo.`,
       favoritos: gl ? 'Marca coa estrela os prompts que uses a miúdo e aparecerán aquí.' : 'Marca con la estrella los prompts que uses a menudo y aparecerán aquí.',
       recientes: gl ? 'Aquí aparecerán os prompts que copies ou probes.' : 'Aquí aparecerán los prompts que copies o pruebes.',
     },
@@ -120,7 +122,7 @@ export function textos(idioma: Idioma) {
     borrar: 'Borrar',
     datosN: (num: number) => n(num, gl ? 'dato para cubrir' : 'dato para rellenar', gl ? 'datos para cubrir' : 'datos para rellenar'),
     usadoN: (num: number) => (gl ? `Usado ${n(num, 'vez', 'veces')}` : `Usado ${n(num, 'vez', 'veces')}`),
-    adaptado: gl ? 'Adaptado da Biblioteca MencIA' : 'Adaptado de la Biblioteca MencIA',
+    adaptado: `${gl ? 'Adaptado da' : 'Adaptado de la'} ${biblio}`,
 
     // Usar
     usarTitulo: gl ? 'Usar o prompt' : 'Usar el prompt',
@@ -332,7 +334,7 @@ export function textos(idioma: Idioma) {
     noCopia: gl ? 'Non se puido copiar. Selecciona o texto e cópiao á man.' : 'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
     errorDescarga: gl ? 'Non se puido xerar a descarga.' : 'No se ha podido generar la descarga.',
 
-    pie: gl ? 'Almacén de Prompts · MencIA · Deputación de Lugo' : 'Almacén de Prompts · MencIA · Diputación de Lugo',
+    pie: MARCA.pie[idioma],
     privacidad: gl
       ? 'Os teus prompts e os datos que escribas gárdanse só neste navegador. Só se envían ao modelo de IA cando premes «Probar con IA» ou «Mellorar con IA».'
       : 'Tus prompts y los datos que escribas se guardan solo en este navegador. Solo se envían al modelo de IA cuando pulsas «Probar con IA» o «Mejorar con IA».',
@@ -348,6 +350,7 @@ export type Textos = ReturnType<typeof textos>;
 /** Contenido de la «Guía de uso», con el formato de la de la Calculadora LCSP. */
 export function guia(idioma: Idioma) {
   const gl = idioma === 'gallego';
+  const biblio = MARCA.biblioteca[idioma];
   return gl
     ? {
         recetas: {
@@ -363,7 +366,7 @@ export function guia(idioma: Idioma) {
             titulo: 'Se nunca escribiches un prompt',
             puntos: [
               'Un prompt é a instrución que lle das a unha IA. Canto máis clara, mellor a resposta.',
-              'Comeza pola Biblioteca MencIA: son prompts revisados, listos para usar.',
+              `Comeza pola ${biblio}: son prompts revisados, listos para usar.`,
               'Para crear o teu, usa «Novo prompt → Co asistente»: cinco preguntas e listo.',
               'A «Revisión rápida» do editor avisa do que adoita faltar: papel, contexto, tarefa e formato.',
             ],
@@ -398,7 +401,7 @@ export function guia(idioma: Idioma) {
           {
             titulo: 'Probar co modelo de IA',
             puntos: [
-              'En «Configurar IA» escolle o provedor (Gemini, Claude, un servizo compatible con OpenAI ou un modelo local), pon a clave se a pide e escolle o modelo.',
+              MARCA.ia.guia.gallego,
               '«Probar con IA» envía o prompt xa cuberto e amosa a resposta aquí mesmo.',
               'Antes de enviar ou copiar, a app avisa se detecta DNI, IBAN, correos ou teléfonos.',
               'Revisa sempre a resposta: o marcado con {REVISAR} debe comprobalo unha persoa.',
@@ -439,7 +442,7 @@ export function guia(idioma: Idioma) {
             titulo: 'Si nunca has escrito un prompt',
             puntos: [
               'Un prompt es la instrucción que le das a una IA. Cuanto más clara, mejor la respuesta.',
-              'Empieza por la Biblioteca MencIA: son prompts revisados, listos para usar.',
+              `Empieza por la ${biblio}: son prompts revisados, listos para usar.`,
               'Para crear el tuyo, usa «Nuevo prompt → Con el asistente»: cinco preguntas y listo.',
               'La «Revisión rápida» del editor avisa de lo que suele faltar: papel, contexto, tarea y formato.',
             ],
@@ -474,7 +477,7 @@ export function guia(idioma: Idioma) {
           {
             titulo: 'Probar con el modelo de IA',
             puntos: [
-              'En «Configurar IA» elige el proveedor (Gemini, Claude, un servicio compatible con OpenAI o un modelo local), pon la clave si la pide y elige el modelo.',
+              MARCA.ia.guia.castellano,
               '«Probar con IA» envía el prompt ya rellenado y muestra la respuesta aquí mismo.',
               'Antes de enviar o copiar, la app avisa si detecta DNI, IBAN, correos o teléfonos.',
               'Revisa siempre la respuesta: lo marcado con {REVISAR} debe comprobarlo una persona.',

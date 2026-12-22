@@ -1,6 +1,6 @@
-# Manual de usuario: Almacén de Prompts (versión 2.0)
+# Manual de usuario: Ágora de prompts (versión 2.0)
 
-Este manual es para el personal de la Diputación de Lugo que usa la inteligencia artificial en su trabajo. Sirve para tres perfiles:
+Este manual es para el personal de las administraciones públicas que usa la inteligencia artificial en su trabajo. Sirve para tres perfiles:
 
 - **quien nunca ha escrito un prompt** y quiere empezar con algo que funcione;
 - **el personal administrativo**, que repite las mismas tareas: resumir, responder consultas, redactar actas;
@@ -35,10 +35,10 @@ Una **plantilla** es un prompt que se reutiliza. Lo que cambia cada vez (el text
 
 De arriba abajo:
 
-- **Cabecera**: el logotipo de MencIA, el botón **Configurar IA** (con un punto verde si hay un modelo configurado y gris si no) y el idioma.
+- **Cabecera**: el logotipo de Arias Lombardero, el botón **Configurar IA** (con un punto verde si hay un modelo configurado y gris si no) y el idioma.
 - **¿Qué hace esta aplicación?**: una frase que la explica y el botón **Guía de uso**, con la versión corta de este manual.
 - **Colecciones**: cuatro pestañas con el número de prompts de cada una.
-  - **Biblioteca MencIA**: prompts revisados, listos para usar. No se pueden modificar, pero sí copiar a «Mis prompts» para adaptarlos.
+  - **Biblioteca de plantillas**: prompts revisados, listos para usar. No se pueden modificar, pero sí copiar a «Mis prompts» para adaptarlos.
   - **Mis prompts**: los que ha creado, copiado o importado.
   - **Favoritos**: los que ha marcado con la estrella.
   - **Recientes**: los últimos que ha copiado o probado.
@@ -154,7 +154,7 @@ Si cierra el editor con cambios sin guardar, la aplicación pregunta antes de pe
 
 En el menú **«…»** (Más acciones) de cada tarjeta:
 
-- **Copiar a mis prompts**: hace una copia de un prompt de la Biblioteca para adaptarla. La copia indica «Adaptado de la Biblioteca MencIA».
+- **Copiar a mis prompts**: hace una copia de un prompt de la Biblioteca para adaptarla. La copia indica «Adaptado de la Biblioteca de plantillas».
 - **Editar**, **Duplicar** y **Borrar**, en los prompts de «Mis prompts». Después de borrar, el aviso inferior ofrece **Deshacer** durante unos segundos.
 - **Compartir enlace**: copia un enlace que lleva el prompt dentro. Quien lo abra verá el prompt y podrá **Usar** o **Guardar en mis prompts**. No hace falta servidor ni cuenta. Si el prompt es muy largo, el enlace también lo es: la aplicación avisa, y entonces es mejor enviar el prompt como archivo (**Descargar → JSON**).
 - **Descargar** el prompt en Word, PDF, Markdown o JSON.
@@ -214,7 +214,7 @@ Antes de añadir nada, la aplicación enseña qué prompts va a añadir y cuále
 
 ### Primera vez: resumir un documento (cualquier perfil)
 
-1. En **Biblioteca MencIA**, busque «resumir».
+1. En **Biblioteca de plantillas**, busque «resumir».
 2. En **Resumir un documento administrativo**, pulse **Usar**.
 3. Elija para quién es el resumen y su extensión, y pegue el texto del documento en el cuadro grande.
 4. Si aparece el aviso de datos personales, sustituya los datos por otros genéricos.
@@ -251,7 +251,7 @@ Antes de añadir nada, la aplicación enseña qué prompts va a añadir y cuále
 
 ## 11. Preguntas frecuentes
 
-**¿Puede la Diputación ver mis prompts?** No. Están solo en su navegador. Solo salen de él cuando los envía a la IA con **Probar con IA** o **Mejorar con IA**, o cuando comparte un enlace o un archivo.
+**¿Puede el autor de la aplicación ver mis prompts?** No. Están solo en su navegador. Solo salen de él cuando los envía a la IA con **Probar con IA** o **Mejorar con IA**, o cuando comparte un enlace o un archivo.
 
 **He cambiado de ordenador y no veo mis prompts.** Están en el navegador donde los creó. Descargue allí una copia JSON e impórtela en el nuevo (apartado 9).
 

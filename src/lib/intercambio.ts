@@ -136,7 +136,7 @@ export function planificar(actuales: Prompt[], leidos: Prompt[]): PlanImportacio
       continue;
     }
     vistos.add(h);
-    const id = ids.has(p.id) || p.id.startsWith('mencia-') ? nuevoId() : p.id;
+    const id = ids.has(p.id) || p.id.startsWith('biblioteca-') ? nuevoId() : p.id;
     ids.add(id);
     nuevos.push({ ...p, id });
   }

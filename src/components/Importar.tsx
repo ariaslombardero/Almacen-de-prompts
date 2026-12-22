@@ -53,7 +53,7 @@ export function Importar({ abierto, onCerrar, actuales, onImportar, T }: { abier
       abierta={abierto}
       onCambiar={(v) => !v && onCerrar()}
       titulo={T.importarTitulo}
-      icono={<Upload className="w-5 h-5 text-[#da291c] shrink-0" />}
+      icono={<Upload className="w-5 h-5 text-marca shrink-0" />}
       cerrar={T.cerrar}
       ancho="max-w-xl"
       pie={
@@ -74,7 +74,7 @@ export function Importar({ abierto, onCerrar, actuales, onImportar, T }: { abier
     >
       <p className="text-sm text-slate-600">{T.formatosAdmitidos}</p>
       <p className="flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 mt-3">
-        <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#da291c]" />
+        <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-marca" />
         {T.importarNota}
       </p>
 
@@ -92,7 +92,7 @@ export function Importar({ abierto, onCerrar, actuales, onImportar, T }: { abier
       <button
         type="button"
         onClick={() => entrada.current?.click()}
-        className="mt-4 w-full flex flex-col items-center justify-center gap-2 p-6 border-2 border-dashed border-slate-300 rounded-xl text-slate-600 hover:border-[#da291c] hover:text-[#b8102a] cursor-pointer"
+        className="mt-4 w-full flex flex-col items-center justify-center gap-2 p-6 border-2 border-dashed border-slate-300 rounded-xl text-slate-600 hover:border-marca hover:text-marca-enlace cursor-pointer"
       >
         <FileUp className="w-6 h-6" />
         <span className="text-sm font-semibold">{archivo ?? T.elegirArchivo}</span>

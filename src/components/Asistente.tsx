@@ -83,7 +83,7 @@ export function Asistente({ abierto, onCerrar, onCrear, T }: { abierto: boolean;
       abierta={abierto}
       onCambiar={(v) => !v && onCerrar()}
       titulo={T.asistenteTitulo}
-      icono={<Wand2 className="w-5 h-5 text-[#da291c] shrink-0" />}
+      icono={<Wand2 className="w-5 h-5 text-marca shrink-0" />}
       cerrar={T.cerrar}
       ancho="max-w-3xl"
       pie={
@@ -121,7 +121,7 @@ export function Asistente({ abierto, onCerrar, onCrear, T }: { abierto: boolean;
       {/* Progreso */}
       <ol className="flex gap-1.5 mb-6" aria-label={T.pasoDe(paso + 1, PASOS.length)}>
         {PASOS.map((p, i) => (
-          <li key={p} className={cn('h-1.5 flex-1 rounded-full', i <= paso ? 'bg-[#da291c]' : 'bg-slate-200')} aria-current={i === paso ? 'step' : undefined} />
+          <li key={p} className={cn('h-1.5 flex-1 rounded-full', i <= paso ? 'bg-marca' : 'bg-slate-200')} aria-current={i === paso ? 'step' : undefined} />
         ))}
       </ol>
 

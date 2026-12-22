@@ -1,11 +1,12 @@
-// Marca común del Word y el PDF: colores de MencIA, logotipo y textos de la banda y el pie.
+// Marca común del Word y el PDF: colores, logotipo y textos de la banda y el pie. Lo propio de la marca, en ../marca.
+import { MARCA } from '../marca';
 import { VERSION } from './version.js';
 
-export const ROJO_OSCURO = '820F21'; // rojo oscuro de MencIA
-export const ROJO = 'B8102A'; // rojo de MencIA
+export const MARCA_OSCURO = MARCA.documento.oscuro; // banda de título, títulos y cabeceras de tabla
+export const ACENTO = MARCA.documento.acento; // filetes y enlaces
 export const OSCURO = '0F172A';
 export const GRIS = '64748B';
-export const ROSA_SUAVE = 'F5CDD2'; // texto secundario sobre la banda roja
+export const MARCA_SUAVE = MARCA.documento.suave; // texto secundario sobre la banda
 
 export interface Logo {
   bytes: Uint8Array;
@@ -14,11 +15,11 @@ export interface Logo {
 }
 
 /** Logotipo de la cabecera: el SVG de /public convertido a PNG con el canvas del navegador. Fuera del navegador, null. */
-export async function logoMencia(ancho = 1400): Promise<Logo | null> {
+export async function logoDocumento(ancho = 1400): Promise<Logo | null> {
   try {
     if (typeof Image === 'undefined' || typeof document === 'undefined') return null;
     const img = new Image();
-    img.src = '/images/mencia-rojo.svg';
+    img.src = MARCA.logo;
     await img.decode();
     const proporcion = img.naturalHeight / img.naturalWidth;
     const lienzo = document.createElement('canvas');
@@ -29,7 +30,7 @@ export async function logoMencia(ancho = 1400): Promise<Logo | null> {
     if (!blob) return null;
     return { bytes: new Uint8Array(await blob.arrayBuffer()), proporcion };
   } catch {
-    // Sin logotipo el documento sale igual, con «MencIA» escrito
+    // Sin logotipo el documento sale igual, con el nombre de la marca escrito
     return null;
   }
 }
@@ -43,8 +44,8 @@ export const textosDocumento = (idioma: IdiomaDoc | undefined, titulo?: string, 
   return {
     gl,
     titulo: titulo?.trim() || 'Prompts',
-    aplicacion: 'ALMACÉN DE PROMPTS',
+    aplicacion: MARCA.aplicacion.toLocaleUpperCase('es-ES'),
     pieBanda: `${subtitulo ?? 'Prompt'}  ·  ${fecha}`,
-    piePagina: gl ? `Almacén de Prompts · Versión ${VERSION} · MencIA · Páxina` : `Almacén de Prompts · Versión ${VERSION} · MencIA · Página`,
+    piePagina: `${MARCA.pie[gl ? 'gallego' : 'castellano']} · Versión ${VERSION} · ${gl ? 'Páxina' : 'Página'}`,
   };
 };

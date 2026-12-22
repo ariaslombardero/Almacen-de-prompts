@@ -1,10 +1,10 @@
-// Prompt o colección de prompts en PDF con el mismo diseño que el justificante de la Calculadora LCSP y los informes de
-// MencIA: logotipo en la cabecera de cada página, banda de título en rojo oscuro, apartados con filete rojo, tablas
-// con cabecera roja y «Página X de Y». Sale del mismo Markdown que el Word y la descarga en Markdown.
+// Prompt o colección de prompts en PDF con el diseño de la marca de la aplicación: logotipo en la cabecera de cada
+// página, banda de título, apartados con filete, tablas con cabecera de color y «Página X de Y». Sale del mismo Markdown que el Word y la descarga en Markdown.
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { marked } from 'marked';
-import { GRIS, OSCURO, ROJO, ROJO_OSCURO, ROSA_SUAVE, logoMencia, textosDocumento, type IdiomaDoc, type Logo } from './marca.js';
+import { MARCA } from '../marca';
+import { GRIS, OSCURO, ACENTO, MARCA_OSCURO, MARCA_SUAVE, logoDocumento, textosDocumento, type IdiomaDoc, type Logo } from './marca.js';
 
 export interface OpcionesPdf {
   titulo?: string;
@@ -62,10 +62,10 @@ export function trozosDe(tokens: any[], estilo: Omit<Trozo, 'texto'> = {}): Troz
     // Enlaces internos de la ficha: el ancla de un dato es texto normal; «#ver/N» es la referencia de página
     if (t.type === 'link' && typeof t.href === 'string' && t.href.startsWith('#dato/')) out.push(...trozosDe(t.tokens ?? [{ type: 'text', text: t.text }], e));
     else if (t.type === 'link' && typeof t.href === 'string' && t.href.startsWith('#ver/'))
-      out.push(...trozosDe(t.tokens ?? [{ type: 'text', text: t.text }], { ...e, cursiva: true, color: rgb(ROJO), ver: Number(t.href.slice(5)) }));
+      out.push(...trozosDe(t.tokens ?? [{ type: 'text', text: t.text }], { ...e, cursiva: true, color: rgb(ACENTO), ver: Number(t.href.slice(5)) }));
     else if (t.type === 'link' && typeof t.href === 'string' && /^https?:\/\//.test(t.href))
-      out.push(...trozosDe(t.tokens ?? [{ type: 'text', text: t.text }], { ...e, color: rgb(ROJO), url: t.href }));
-    else if (t.type === 'link') out.push({ texto: t.text, ...e, color: rgb(ROJO) });
+      out.push(...trozosDe(t.tokens ?? [{ type: 'text', text: t.text }], { ...e, color: rgb(ACENTO), url: t.href }));
+    else if (t.type === 'link') out.push({ texto: t.text, ...e, color: rgb(ACENTO) });
     else if (t.tokens?.length) out.push(...trozosDe(t.tokens, e));
     else out.push({ texto: t.text ?? t.raw ?? '', ...e });
   }
@@ -107,10 +107,10 @@ export function aplicarMarcas(trozos: Trozo[]): Trozo[] {
 
 export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promise<Blob> {
   const { titulo, aplicacion, pieBanda, piePagina } = textosDocumento(op.idioma, op.titulo, op.subtitulo);
-  const logo = op.logo !== undefined ? op.logo : await logoMencia(900);
+  const logo = op.logo !== undefined ? op.logo : await logoDocumento(900);
 
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-  doc.setProperties({ title: paraPdf(titulo), subject: 'Almacén de Prompts', creator: 'Almacén de Prompts · MencIA' });
+  doc.setProperties({ title: paraPdf(titulo), subject: MARCA.aplicacion, creator: MARCA.creador.castellano });
   const anchoPag = doc.internal.pageSize.getWidth();
   const altoPag = doc.internal.pageSize.getHeight();
   const mx = 16;
@@ -183,10 +183,10 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
   doc.setFontSize(14);
   const lineasTitulo = (doc.splitTextToSize(paraPdf(titulo), ancho - 12) as string[]).slice(0, 4);
   const altoBanda = 24 + (lineasTitulo.length - 1) * 6.2;
-  doc.setFillColor(...rgb(ROJO_OSCURO));
+  doc.setFillColor(...rgb(MARCA_OSCURO));
   doc.roundedRect(mx, y, ancho, altoBanda, 2.5, 2.5, 'F');
   doc.setFontSize(7.5);
-  doc.setTextColor(...rgb(ROSA_SUAVE));
+  doc.setTextColor(...rgb(MARCA_SUAVE));
   doc.setCharSpace(0.4);
   doc.text(aplicacion, mx + 6, y + 7.5);
   doc.setCharSpace(0);
@@ -195,7 +195,7 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
   doc.text(lineasTitulo, mx + 6, y + 14.5, { lineHeightFactor: 1.25 });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(...rgb(ROSA_SUAVE));
+  doc.setTextColor(...rgb(MARCA_SUAVE));
   doc.text(paraPdf(pieBanda), mx + 6, y + altoBanda - 4.5);
   y += altoBanda + 9;
 
@@ -207,7 +207,7 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
       sitio(5);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.setTextColor(...rgb(nivel ? GRIS : ROJO_OSCURO));
+      doc.setTextColor(...rgb(nivel ? GRIS : MARCA_OSCURO));
       doc.text(nivel ? '–' : '•', mx + sangria - 3.5, y);
       escribir(aplicarMarcas(trozosDe(partes.filter((p) => p.type !== 'list' && p.type !== 'space'))), 9, sangria);
       y += 0.8;
@@ -223,12 +223,12 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
       y += 3;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(t.depth <= 2 ? 12 : 10);
-      doc.setTextColor(...rgb(t.depth <= 2 ? ROJO_OSCURO : OSCURO));
+      doc.setTextColor(...rgb(t.depth <= 2 ? MARCA_OSCURO : OSCURO));
       const renglones: string[] = doc.splitTextToSize(texto, ancho);
       doc.text(renglones, mx, y);
       y += (renglones.length - 1) * (t.depth <= 2 ? 5.5 : 4.6) + 2.2;
       if (t.depth <= 2) {
-        doc.setDrawColor(...rgb(ROJO));
+        doc.setDrawColor(...rgb(ACENTO));
         doc.setLineWidth(0.4);
         doc.line(mx, y, mx + ancho, y);
       }
@@ -251,10 +251,10 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
         body: t.rows.map((f: any[]) => f.map(celda)),
         margin: { top: ARRIBA, bottom: 22, left: mx, right: mx },
         styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 2.2, textColor: rgb(OSCURO), lineColor: [226, 232, 240], lineWidth: 0.2, valign: 'top' },
-        headStyles: { fillColor: rgb(ROJO_OSCURO), textColor: [255, 255, 255], fontStyle: 'bold' },
+        headStyles: { fillColor: rgb(MARCA_OSCURO), textColor: [255, 255, 255], fontStyle: 'bold' },
         alternateRowStyles: { fillColor: [248, 250, 252] },
         didParseCell: (c: any) => {
-          if (c.section === 'body' && enlaces[c.row.index]?.[c.column.index]) c.cell.styles.textColor = rgb(ROJO);
+          if (c.section === 'body' && enlaces[c.row.index]?.[c.column.index]) c.cell.styles.textColor = rgb(ACENTO);
         },
         didDrawCell: (c: any) => {
           const u = c.section === 'body' ? enlaces[c.row.index]?.[c.column.index] : undefined;
@@ -268,7 +268,7 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
       });
       y = ((doc as any).lastAutoTable?.finalY ?? y + 20) + 6;
     } else if (t.type === 'blockquote') {
-      escribir(aplicarMarcas(trozosDe(t.tokens?.[0]?.tokens ?? [{ type: 'text', text: t.text }])), 9, 4, rgb(ROJO_OSCURO));
+      escribir(aplicarMarcas(trozosDe(t.tokens?.[0]?.tokens ?? [{ type: 'text', text: t.text }])), 9, 4, rgb(MARCA_OSCURO));
       y += 2;
     }
     // hr: las partes ya empiezan en página nueva; space: nada
@@ -281,12 +281,12 @@ export async function exportToPdf(markdown: string, op: OpcionesPdf = {}): Promi
     if (logo) {
       const alto = 7;
       // Con alias, el logotipo se guarda una sola vez aunque salga en todas las páginas
-      doc.addImage(logo.bytes, 'PNG', mx, 9, alto / logo.proporcion, alto, 'logo-mencia', 'FAST');
+      doc.addImage(logo.bytes, 'PNG', mx, 9, alto / logo.proporcion, alto, 'logo', 'FAST');
     } else {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
-      doc.setTextColor(...rgb(ROJO));
-      doc.text('MencIA', mx, 14);
+      doc.setTextColor(...rgb(ACENTO));
+      doc.text(MARCA.nombre, mx, 14);
     }
     doc.setDrawColor(220, 226, 223);
     doc.setLineWidth(0.35);

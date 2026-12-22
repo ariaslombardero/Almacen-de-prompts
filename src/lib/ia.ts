@@ -2,6 +2,7 @@
 // de error. Los proveedores están en ./ia/conectores.ts.
 import { ErrorIa, generarTexto, type CodigoError } from './ia/conectores';
 import type { ConfigIa } from './ia/tipos';
+import { MARCA } from '../marca';
 import type { Idioma } from './tipos';
 
 /** Envía el prompt y va llamando a `alRecibir` con el texto acumulado. Devuelve el texto completo. */
@@ -33,7 +34,7 @@ export function mensajeError(e: unknown, idioma: Idioma): string {
 export type Accion = 'optimizar' | 'estructurar' | 'revisar' | 'traducir';
 
 const BASE =
-  'Eres un especialista en redactar prompts para el personal de la Administración pública (Diputación de Lugo). ' +
+  `Eres un especialista en redactar prompts para el personal de la Administración pública${MARCA.entidadIa}. ` +
   'Trabajas sobre el prompt que te dan; no lo ejecutas. ' +
   'Las variables son textos en MAYÚSCULAS entre corchetes, como [NOMBRE] o [EXTENSIÓN|una página|media página]: consérvalas exactamente, con sus opciones. ' +
   'No inventes datos concretos (nombres, importes, fechas, normas o artículos): si los debe aportar quien use el prompt, crea una variable en MAYÚSCULAS entre corchetes; si debe comprobarlos una persona en la respuesta, pide a la IA que los marque entre llaves, como {REVISAR}. ' +

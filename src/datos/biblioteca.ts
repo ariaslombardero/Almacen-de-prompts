@@ -1,5 +1,6 @@
-// Biblioteca MencIA: prompts de ejemplo, revisados, que van con la aplicación. Cada uno en castellano y en gallego.
-// Para añadir uno: copiar una entrada, darle un id nuevo que empiece por «mencia-» y escribir las dos versiones.
+// Biblioteca de plantillas: prompts de ejemplo, revisados, que van con la aplicación. Cada uno en castellano y en gallego.
+// Para añadir uno: copiar una entrada, darle un id nuevo que empiece por «biblioteca-» y escribir las dos versiones.
+import { MARCA } from '../marca';
 import type { Area, Idioma, Prompt } from '../lib/tipos';
 
 interface Texto {
@@ -20,7 +21,7 @@ const FECHA = '2026-12-14T00:00:00.000Z';
 
 const ENTRADAS: Entrada[] = [
   {
-    id: 'mencia-resumen-documento',
+    id: 'biblioteca-resumen-documento',
     area: 'general',
     es: {
       titulo: 'Resumir un documento administrativo',
@@ -62,7 +63,7 @@ Documento:
     },
   },
   {
-    id: 'mencia-lenguaje-claro',
+    id: 'biblioteca-lenguaje-claro',
     area: 'ciudadania',
     es: {
       titulo: 'Reescribir un texto en lenguaje claro',
@@ -106,13 +107,13 @@ Texto orixinal:
     },
   },
   {
-    id: 'mencia-respuesta-consulta',
+    id: 'biblioteca-respuesta-consulta',
     area: 'ciudadania',
     es: {
       titulo: 'Responder a una consulta de la ciudadanía',
       descripcion: 'Borrador de respuesta amable, clara y completa a una pregunta recibida por correo, teléfono o sede.',
       etiquetas: ['atención ciudadana', 'correo'],
-      texto: `Actúa como persona de atención a la ciudadanía de [ORGANISMO|la Diputación de Lugo].
+      texto: `Actúa como persona de atención a la ciudadanía de [ORGANISMO|${MARCA.organismo.castellano}].
 
 Redacta una respuesta para enviar por [CANAL|correo electrónico|carta|la sede electrónica] a esta consulta:
 [CONSULTA RECIBIDA]
@@ -132,7 +133,7 @@ No des información que no esté en el texto anterior. Si falta algo para respon
       titulo: 'Responder a unha consulta da cidadanía',
       descripcion: 'Borrador de resposta amable, clara e completa a unha pregunta recibida por correo, teléfono ou sede.',
       etiquetas: ['atención cidadá', 'correo'],
-      texto: `Actúa como persoa de atención á cidadanía de [ORGANISMO|a Deputación de Lugo].
+      texto: `Actúa como persoa de atención á cidadanía de [ORGANISMO|${MARCA.organismo.gallego}].
 
 Redacta unha resposta para enviar por [CANAL|correo electrónico|carta|a sede electrónica] a esta consulta:
 [CONSULTA RECIBIDA]
@@ -150,7 +151,7 @@ Non deas información que non estea no texto anterior. Se falta algo para respon
     },
   },
   {
-    id: 'mencia-informe-tecnico',
+    id: 'biblioteca-informe-tecnico',
     area: 'general',
     es: {
       titulo: 'Borrador de informe técnico',
@@ -198,7 +199,7 @@ Estilo administrativo, claro e sen adornos. Non cites normas nin artigos concret
     },
   },
   {
-    id: 'mencia-acta-reunion',
+    id: 'biblioteca-acta-reunion',
     area: 'general',
     es: {
       titulo: 'Acta o resumen de una reunión',
@@ -242,7 +243,7 @@ Notas da reunión:
     },
   },
   {
-    id: 'mencia-traducir',
+    id: 'biblioteca-traducir',
     area: 'general',
     es: {
       titulo: 'Traducir un texto administrativo entre castellano y gallego',
@@ -284,7 +285,7 @@ Texto:
     },
   },
   {
-    id: 'mencia-memoria-necesidad',
+    id: 'biblioteca-memoria-necesidad',
     area: 'contratacion',
     es: {
       titulo: 'Borrador de la memoria que justifica la necesidad de un contrato',
@@ -330,7 +331,7 @@ Linguaxe técnica e precisa. Non inventes importes nin datos do expediente: onde
     },
   },
   {
-    id: 'mencia-revisar-pliego',
+    id: 'biblioteca-revisar-pliego',
     area: 'contratacion',
     es: {
       titulo: 'Revisar la coherencia de un pliego',
@@ -370,7 +371,7 @@ Prego:
     },
   },
   {
-    id: 'mencia-preguntas-test',
+    id: 'biblioteca-preguntas-test',
     area: 'rrhh',
     es: {
       titulo: 'Preguntas tipo test a partir de un tema',
@@ -414,7 +415,7 @@ Texto do tema:
     },
   },
   {
-    id: 'mencia-comparar-normas',
+    id: 'biblioteca-comparar-normas',
     area: 'juridico',
     es: {
       titulo: 'Comparar dos versiones de una norma',
@@ -460,7 +461,7 @@ Versión nova:
     },
   },
   {
-    id: 'mencia-explicar-norma',
+    id: 'biblioteca-explicar-norma',
     area: 'juridico',
     es: {
       titulo: 'Explicar una norma o una resolución con palabras sencillas',
@@ -502,7 +503,7 @@ Texto:
     },
   },
   {
-    id: 'mencia-justificacion-subvencion',
+    id: 'biblioteca-justificacion-subvencion',
     area: 'economia',
     es: {
       titulo: 'Lista de comprobación de la justificación de una subvención',
@@ -546,7 +547,7 @@ Bases:
     },
   },
   {
-    id: 'mencia-alegaciones',
+    id: 'biblioteca-alegaciones',
     area: 'urbanismo',
     es: {
       titulo: 'Agrupar y resumir alegaciones',
@@ -586,7 +587,7 @@ Alegacións:
     },
   },
   {
-    id: 'mencia-formula-excel',
+    id: 'biblioteca-formula-excel',
     area: 'tic',
     es: {
       titulo: 'Crear o explicar una fórmula de hoja de cálculo',
@@ -629,7 +630,7 @@ Responde con:
   },
 ];
 
-/** La Biblioteca MencIA en el idioma de la interfaz. */
+/** La biblioteca de plantillas en el idioma de la interfaz. */
 export function biblioteca(idioma: Idioma): Prompt[] {
   return ENTRADAS.map((e) => {
     const t = idioma === 'gallego' ? e.gl : e.es;

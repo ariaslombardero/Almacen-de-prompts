@@ -13,7 +13,7 @@ export interface Version {
 }
 
 export interface Prompt {
-  /** «mencia-…» en la Biblioteca MencIA; un identificador aleatorio en «Mis prompts». */
+  /** «biblioteca-…» en la biblioteca de plantillas; un identificador aleatorio en «Mis prompts». */
   id: string;
   titulo: string;
   /** Para qué sirve, en una frase. */
@@ -26,7 +26,7 @@ export interface Prompt {
   actualizado: string;
   /** Las 10 últimas versiones, de la más reciente a la más antigua. */
   versiones?: Version[];
-  /** Si es una copia de un prompt de la Biblioteca MencIA, su identificador. */
+  /** Si es una copia de una plantilla de la biblioteca, su identificador. */
   origen?: string;
 }
 
@@ -51,7 +51,7 @@ export interface Estado {
 
 export const ESTADO_INICIAL: Estado = { prompts: [], favoritos: [], usos: {}, valores: {}, recordarValores: true };
 
-export const esDeBiblioteca = (p: Pick<Prompt, 'id'>) => p.id.startsWith('mencia-');
+export const esDeBiblioteca = (p: Pick<Prompt, 'id'>) => p.id.startsWith('biblioteca-');
 
 export const nuevoId = () =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;

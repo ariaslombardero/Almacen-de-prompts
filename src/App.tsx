@@ -15,6 +15,8 @@ import { TarjetaPrompt, type FormatoDescarga } from './components/TarjetaPrompt'
 import { UsarPrompt } from './components/UsarPrompt';
 import { Ventana } from './components/Ventana';
 import { useIa } from './lib/ia/useIa';
+import { MARCA } from './marca';
+import { Pie } from './marca/Pie';
 import { biblioteca } from './datos/biblioteca';
 import { cargar, cargarPreferencias, guardar, guardarPreferencias } from './lib/almacen';
 import { codificar, codigoEnDireccion, decodificar, enlace, LONGITUD_SEGURA, type Compartido } from './lib/compartir';
@@ -92,7 +94,7 @@ export default function App() {
   // ── Idioma y guardado ───────────────────────────────────────────────────────────────────────────────────────
   useEffect(() => {
     document.documentElement.lang = idioma === 'gallego' ? 'gl' : 'es';
-    document.title = `${T.titulo} — ${idioma === 'gallego' ? 'Deputación de Lugo' : 'Diputación de Lugo'}`;
+    document.title = `${T.titulo} — ${MARCA.tituloPestana[idioma]}`;
     guardarPreferencias({ idioma });
   }, [idioma, T.titulo]);
 
@@ -320,8 +322,8 @@ export default function App() {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 @min-[40rem]:px-6 @min-[64rem]:px-8 py-3 @min-[64rem]:h-20 flex flex-col @min-[64rem]:flex-row items-center justify-between gap-3 @min-[64rem]:gap-6">
           <div className="flex items-center gap-3 @min-[40rem]:gap-6 w-full @min-[64rem]:w-auto min-w-0">
-            <a href="https://mencia.deputacionlugo.org/" target="_blank" rel="noreferrer" className="shrink-0" aria-label="MencIA">
-              <img src="/images/mencia-rojo.svg" alt="MencIA" className="h-6 @min-[40rem]:h-11 w-auto" />
+            <a href={MARCA.enlace} target="_blank" rel="noreferrer" className={cn('flex items-center overflow-hidden shrink-0', MARCA.logoClase)} aria-label={MARCA.nombre}>
+              <img src={MARCA.logo} alt={MARCA.logoAlt} className="h-full w-auto object-contain" />
             </a>
             <div className="border-l border-slate-200 pl-2 @min-[40rem]:pl-6 min-w-0">
               <h1 className="font-bold text-[11px] @min-[40rem]:text-lg leading-tight text-slate-900 @min-[40rem]:truncate">{T.titulo}</h1>
@@ -366,8 +368,8 @@ export default function App() {
         {/* Bienvenida */}
         <div className="mb-8 flex flex-col @min-[48rem]:flex-row items-start @min-[48rem]:items-center justify-between gap-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="bg-red-50 p-2 rounded-lg shrink-0">
-              <HelpCircle className="w-6 h-6 text-[#da291c]" />
+            <div className="bg-marca-suave p-2 rounded-lg shrink-0">
+              <HelpCircle className="w-6 h-6 text-marca" />
             </div>
             <div>
               <h2 className="font-bold text-slate-900">{T.bienvenidaTitulo}</h2>
@@ -390,8 +392,8 @@ export default function App() {
                 setOrden('relevancia');
               }}
               etiqueta={T.coleccionAria}
-              className="@min-[64rem]:w-auto"
-              columnas="grid-cols-2 @min-[36rem]:grid-cols-4"
+              className="@min-[64rem]:w-auto @min-[64rem]:grid-flow-col @min-[64rem]:auto-cols-max"
+              columnas="grid-cols-2 @min-[36rem]:grid-cols-4 @min-[64rem]:grid-cols-none"
               opciones={(['biblioteca', 'mios', 'favoritos', 'recientes'] as const).map((c) => ({
                 id: c,
                 texto: (
@@ -444,7 +446,7 @@ export default function App() {
                 onKeyDown={(e) => e.key === 'Escape' && setBusqueda('')}
                 placeholder={T.buscar}
                 aria-label={T.buscarAria}
-                className="w-full pl-9 pr-16 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#da291c]/30 focus:border-[#da291c] focus:bg-white"
+                className="w-full pl-9 pr-16 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-marca/30 focus:border-marca focus:bg-white"
               />
               {busqueda ? (
                 <button type="button" onClick={() => setBusqueda('')} aria-label={T.limpiarFiltros} className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-400 hover:text-slate-700 cursor-pointer">
@@ -454,7 +456,7 @@ export default function App() {
                 <kbd className="hidden @min-[48rem]:block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[10px] text-slate-400 font-sans">Ctrl K</kbd>
               )}
             </div>
-            <select value={area} onChange={(e) => setArea(e.target.value as Area | '')} aria-label={T.areaEtiqueta} className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#da291c]/30 focus:border-[#da291c]">
+            <select value={area} onChange={(e) => setArea(e.target.value as Area | '')} aria-label={T.areaEtiqueta} className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-marca/30 focus:border-marca">
               <option value="">{T.todasAreas}</option>
               {AREAS.map((a) => (
                 <option key={a} value={a}>
@@ -462,7 +464,7 @@ export default function App() {
                 </option>
               ))}
             </select>
-            <select value={orden} onChange={(e) => setOrden(e.target.value as Orden)} aria-label={T.ordenAria} className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#da291c]/30 focus:border-[#da291c]">
+            <select value={orden} onChange={(e) => setOrden(e.target.value as Orden)} aria-label={T.ordenAria} className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-marca/30 focus:border-marca">
               <option value="relevancia">{coleccion === 'mios' && !terminos.length ? T.orden.recientes : T.orden.relevancia}</option>
               <option value="alfabetico">{T.orden.alfabetico}</option>
               <option value="usados">{T.orden.usados}</option>
@@ -520,13 +522,13 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-16 border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-400 space-y-1">
+      <Pie lang={idioma}>
         <p>
           {T.pie} · {T.version(VERSION)}
         </p>
         <p>{T.privacidad}</p>
         <p>{T.avisoApoyo}</p>
-      </footer>
+      </Pie>
 
       {/* Avisos */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 @min-[48rem]:left-4 @min-[48rem]:translate-x-0 z-[60] flex flex-col items-center gap-2 w-[min(28rem,92vw)]" aria-live="polite" role="status">

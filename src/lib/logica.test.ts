@@ -118,10 +118,10 @@ describe('intercambio', () => {
 
   it('importar añade sin borrar y omite repetidos', () => {
     const actuales = [prompt({ id: 'a', titulo: 'Uno', texto: 'Texto  uno' })];
-    const plan = planificar(actuales, [prompt({ id: 'a', titulo: 'uno', texto: 'Texto uno' }), prompt({ id: 'a', titulo: 'Dos', texto: 'Otro' }), prompt({ id: 'mencia-x', titulo: 'Tres', texto: 'T' })]);
+    const plan = planificar(actuales, [prompt({ id: 'a', titulo: 'uno', texto: 'Texto uno' }), prompt({ id: 'a', titulo: 'Dos', texto: 'Otro' }), prompt({ id: 'biblioteca-x', titulo: 'Tres', texto: 'T' })]);
     expect(plan.repetidos).toBe(1);
     expect(plan.nuevos.map((p) => p.titulo)).toEqual(['Dos', 'Tres']);
-    expect(plan.nuevos.every((p) => p.id !== 'a' && !p.id.startsWith('mencia-'))).toBe(true);
+    expect(plan.nuevos.every((p) => p.id !== 'a' && !p.id.startsWith('biblioteca-'))).toBe(true);
   });
 
   it('reconoce el área por su nombre', () => {
@@ -142,7 +142,7 @@ describe('compartir', () => {
   });
 });
 
-describe('biblioteca MencIA', () => {
+describe('biblioteca de plantillas', () => {
   const gl = biblioteca('gallego');
   const es = biblioteca('castellano');
 

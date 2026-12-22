@@ -1,4 +1,4 @@
-# 🏛️ Almacén de Prompts
+# 🏛️ Ágora de prompts
 
 <div align="center">
 
@@ -8,19 +8,25 @@
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)
 ![IA](https://img.shields.io/badge/IA-opcional-8E75B2?style=for-the-badge)
 ![Vitest](https://img.shields.io/badge/Vitest-pruebas-6E9F18?style=for-the-badge&logo=vitest)
-![Versión](https://img.shields.io/badge/Versión-2.0-B8102A?style=for-the-badge)
+![Versión](https://img.shields.io/badge/Versión-2.0-1D4ED8?style=for-the-badge)
 ![Estado](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge)](./LICENSE)
 
-**Biblioteca de prompts para usar la inteligencia artificial en la Administración: plantillas revisadas, datos que se rellenan en formularios, aviso de datos personales y descargas en Word, PDF, Markdown, TXT y JSON.**
+**Biblioteca de prompts para la Administración Pública. Usa la inteligencia artificial con plantillas revisadas, datos que se rellenan en formularios, aviso de datos personales y descargas en Word, PDF, Markdown, TXT y JSON.**
 
 <br/>
 
-<img src="./docs/capturas/inicio.png" alt="Almacén de Prompts al iniciarse: las colecciones, la búsqueda y las tarjetas de la Biblioteca MencIA" width="100%" />
+### [🚀 Abrir la aplicación](https://agora-prompts.vercel.app) · [▶️ Ver el vídeo de presentación](https://vimeo.com/1257288903)
 
 <br/>
 
-[🎯 Qué es](#-qué-es-el-almacén-de-prompts) · [📌 Características](#-características) · [📚 Biblioteca](#-la-biblioteca-mencia) · [🧩 Datos variables](#-cómo-se-escriben-los-datos-variables) · [🤖 IA](#-la-ia-dentro-de-la-aplicación) · [🏗️ Arquitectura](#️-arquitectura) · [⚡ Instalación](#-instalación-y-puesta-en-marcha) · [📄 Uso](#-uso) · [📜 Licencia](#-licencia)
+<a href="https://vimeo.com/1257288903"><img src="./docs/capturas/demo.webp" alt="Demostración con datos inventados: se rellena la plantilla para responder a una consulta y cada dato ocupa su sitio en el texto final" width="100%" /></a>
+
+<img src="./docs/capturas/inicio.png" alt="Ágora de prompts al iniciarse: las colecciones, la búsqueda y las tarjetas de la Biblioteca de plantillas" width="100%" />
+
+<br/>
+
+[🎯 Qué es](#-qué-es-ágora-de-prompts) · [📌 Características](#-características) · [📚 Biblioteca](#-la-biblioteca-de-plantillas) · [🧩 Datos variables](#-cómo-se-escriben-los-datos-variables) · [🤖 IA](#-la-ia-dentro-de-la-aplicación) · [🏗️ Arquitectura](#️-arquitectura) · [⚡ Instalación](#-instalación-y-puesta-en-marcha) · [📄 Uso](#-uso) · [📜 Licencia](#-licencia)
 
 </div>
 
@@ -30,15 +36,15 @@
 
 ---
 
-## 🎯 ¿Qué es el Almacén de Prompts?
+## 🎯 ¿Qué es Ágora de prompts?
 
-El **Almacén de Prompts** es una aplicación web para buscar, rellenar, crear y compartir prompts (las instrucciones que se escriben a una IA como ChatGPT, Gemini, Claude o Copilot) pensados para el trabajo de la Administración. Incluye la **Biblioteca MencIA**, con 14 plantillas revisadas en galego y castellano. Cada plantilla pide sus datos variables en un formulario, avisa si el texto lleva datos personales y genera el prompt listo para copiar. Con un modelo de IA configurado, también permite probarlo y mejorarlo sin salir de la aplicación. Los prompts se descargan en Word, PDF, Markdown, TXT y JSON.
+**Ágora de prompts** es una aplicación web para buscar, rellenar, crear y compartir prompts (las instrucciones que se escriben a una IA como ChatGPT, Gemini, Claude o Copilot) pensados para el trabajo de la Administración. Incluye la **Biblioteca de plantillas**, con 14 plantillas revisadas en galego y castellano. Cada plantilla pide sus datos variables en un formulario, avisa si el texto lleva datos personales y genera el prompt listo para copiar. Con un modelo de IA configurado, también permite probarlo y mejorarlo sin salir de la aplicación. Los prompts se descargan en Word, PDF, Markdown, TXT y JSON.
 
 Está pensada para tres perfiles: quien nunca ha escrito un prompt, el personal administrativo que repite las mismas tareas y el personal técnico que crea plantillas para su servicio.
 
 **Nota sobre el uso:** Esta aplicación está pensada como un apoyo para facilitar la labor del personal técnico y administrativo. No pretende sustituir el criterio técnico, la supervisión ni la capacidad de decisión del personal especializado. Lo que responde la IA es un borrador que siempre debe revisar una persona.
 
-> 🏛️ Esta aplicación forma parte del conjunto de herramientas tecnológicas de [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de Inteligencia Artificial de la Diputación de Lugo.
+> 🏛️ **Versión para la Administración.** Esta es la versión personal y pública. Existe una adaptación para [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de IA de la Diputación de Lugo, que se mantiene por separado. Esta demo no es un servicio oficial de ninguna entidad.
 
 > [!NOTE]
 > **Privacidad:** la aplicación no tiene cuentas, base de datos ni servidor propio. Los prompts, los datos rellenados y la clave de la IA se guardan solo en el navegador. Solo sale algo de él cuando el usuario lo envía a la IA con «Probar con IA» o «Mejorar con IA» (directamente al proveedor elegido), o cuando comparte un enlace o un archivo.
@@ -47,8 +53,8 @@ Está pensada para tres perfiles: quien nunca ha escrito un prompt, el personal 
 
 ## 📌 Características
 
-- 📚 **Biblioteca MencIA** — 14 plantillas revisadas para tareas habituales: resumir, lenguaje claro, consultas de la ciudadanía, informes, actas, contratación, normativa, subvenciones, alegaciones u hojas de cálculo. No se modifican, pero se copian a «Mis prompts» con un clic para adaptarlas.
-- 🗂️ **Cuatro colecciones** — **Biblioteca MencIA**, **Mis prompts**, **Favoritos** (con la estrella) y **Recientes** (los últimos copiados o probados), cada una con su número de prompts.
+- 📚 **Biblioteca de plantillas** — 14 plantillas revisadas para tareas habituales: resumir, lenguaje claro, consultas de la ciudadanía, informes, actas, contratación, normativa, subvenciones, alegaciones u hojas de cálculo. No se modifican, pero se copian a «Mis prompts» con un clic para adaptarlas.
+- 🗂️ **Cuatro colecciones** — **Biblioteca de plantillas**, **Mis prompts**, **Favoritos** (con la estrella) y **Recientes** (los últimos copiados o probados), cada una con su número de prompts.
 - 🔎 **Búsqueda sin tildes** — Por título, «Para qué sirve», texto o etiqueta, con filtro por área y orden por adecuación, alfabético o más usados. **Ctrl+K** o **/** llevan a la caja de búsqueda.
 - 📝 **Datos en un formulario** — Cada dato variable del prompt es un campo: texto corto o largo, lista de opciones (con «Otro…») o fecha. El texto final se ve a la vez, con lo rellenado en verde y lo pendiente en ámbar. Lo escrito se puede recordar para la próxima vez.
 - 🛡️ **Aviso de datos personales** — Antes de copiar o enviar a la IA, avisa si el texto lleva un DNI o NIE con letra correcta, un IBAN válido, un correo electrónico o un teléfono español. Lo que contiene datos personales no se recuerda nunca.
@@ -58,13 +64,13 @@ Está pensada para tres perfiles: quien nunca ha escrito un prompt, el personal 
 - 🕘 **Versiones** — Al guardar un cambio de título o texto, la versión anterior queda en el historial del prompt (las 10 últimas) y se puede recuperar.
 - 🔗 **Compartir por enlace** — El enlace lleva el prompt dentro, comprimido: quien lo abre lo ve y puede usarlo o guardarlo, sin servidor ni cuenta.
 - 📥 **Importar sin borrar** — Copias de seguridad en JSON y hojas de Excel con las columnas Título y Texto. Primero enseña qué va a añadir; los duplicados se omiten y nunca se borra ni cambia nada.
-- 📑 **Descargas** — Un prompt o una colección en Word, PDF, Markdown o JSON, con el diseño de los documentos de MencIA; el texto rellenado y la respuesta de la IA, también en TXT. En «Mis prompts», un aviso recuerda descargar una copia de seguridad cuando hay cambios.
+- 📑 **Descargas** — Un prompt o una colección en Word, PDF, Markdown o JSON, con el diseño de la aplicación; el texto rellenado y la respuesta de la IA, también en TXT. En «Mis prompts», un aviso recuerda descargar una copia de seguridad cuando hay cambios.
 - 📘 **Guía de uso** — Consulta rápida en tres pasos y una sección para cada perfil. La versión larga está en [docs/MANUAL_USUARIO.md](docs/MANUAL_USUARIO.md).
 - 🌐 **Galego y castellano**, en la interfaz y en la Biblioteca.
 
 ---
 
-## 📚 La Biblioteca MencIA
+## 📚 La Biblioteca de plantillas
 
 | Área | Prompts |
 |---|---|
@@ -125,15 +131,16 @@ La IA es **opcional**: sin ella, la aplicación busca, rellena, copia, crea, com
 ## 🏗️ Arquitectura
 
 ```
-almacen-de-prompts/
-├── public/                     # Favicon, logotipo de MencIA y robots.txt
+agora-de-prompts/
+├── public/                     # Favicon, logotipo y robots.txt
 ├── docs/
 │   ├── MANUAL_USUARIO.md       # Manual completo, con recetas por perfil
 │   └── capturas/               # Capturas del README (datos inventados)
 └── src/
+    ├── marca/                  # Logotipo, colores, pie y textos de identidad
     ├── App.tsx                 # Cabecera, bienvenida, colecciones, búsqueda, tarjetas, descargas y pie
     ├── main.tsx                # Arranque
-    ├── datos/biblioteca.ts     # Biblioteca MencIA en galego y castellano
+    ├── datos/biblioteca.ts     # Biblioteca de plantillas en galego y castellano
     ├── components/
     │   ├── TarjetaPrompt.tsx   # Tarjeta con favorito, etiquetas y menú de acciones
     │   ├── UsarPrompt.tsx      # Formulario de datos, texto final, aviso de datos personales y prueba con IA
@@ -152,7 +159,7 @@ almacen-de-prompts/
         ├── ia.ts                       # Instrucciones de «Mejorar con IA» y «Probar con IA», y mensajes de error
         ├── ia/                         # Conectores: proveedores, peticiones, lista de modelos y configuración
         ├── markdown.ts                 # Vista previa segura del Markdown
-        ├── pdfExporter.ts · docxExporter.ts · marca.ts   # Documentos con el diseño de MencIA
+        ├── pdfExporter.ts · docxExporter.ts · marca.ts   # Documentos con el diseño de la aplicación
         ├── i18n.ts · version.ts · utils.ts
         └── logica.test.ts              # Pruebas
 ```
@@ -165,7 +172,7 @@ almacen-de-prompts/
 |---|---|
 | React 19 + TypeScript 5 | Interfaz |
 | Vite 6 | Desarrollo y compilación |
-| Tailwind CSS 4 | Estilos (los mismos que el resto de aplicaciones de MencIA) |
+| Tailwind CSS 4 | Estilos |
 | Radix UI Dialog · lucide-react | Ventanas e iconos |
 | @anthropic-ai/sdk · @google/genai | Claude y Gemini, para probar y mejorar prompts (opcional) |
 | marked · DOMPurify | Vista previa del Markdown, sin código peligroso |

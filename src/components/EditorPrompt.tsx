@@ -134,7 +134,7 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
       abierta
       onCambiar={(v) => !v && cerrar()}
       titulo={titulo}
-      icono={<Pencil className="w-5 h-5 text-[#da291c] shrink-0" />}
+      icono={<Pencil className="w-5 h-5 text-marca shrink-0" />}
       cerrar={T.cerrar}
       ancho="max-w-6xl"
       pie={
@@ -210,7 +210,7 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
               <label htmlFor="ed-etiquetas" className={claseEtiqueta}>
                 {T.etiquetas}
               </label>
-              <div className="flex flex-wrap items-center gap-1 p-1.5 bg-white border border-slate-200 rounded-lg focus-within:ring-2 focus-within:ring-[#da291c]/30 focus-within:border-[#da291c]">
+              <div className="flex flex-wrap items-center gap-1 p-1.5 bg-white border border-slate-200 rounded-lg focus-within:ring-2 focus-within:ring-marca/30 focus-within:border-marca">
                 {b.etiquetas.map((e) => (
                   <span key={e} className="flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-md bg-slate-100 text-xs text-slate-700">
                     {e}
@@ -242,9 +242,9 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
 
           {/* Propuesta de la IA */}
           {propuesta && (
-            <section aria-live="polite" className="border border-red-100 bg-red-50/40 rounded-xl p-4 space-y-3">
+            <section aria-live="polite" className="border border-marca-borde bg-marca-suave/40 rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest flex items-center gap-2">
+                <h4 className="text-xs font-bold text-marca uppercase tracking-widest flex items-center gap-2">
                   {!propuesta.listo && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   {propuesta.accion === 'revisar' ? T.revisionIa : T.propuesta} · {T.accionesIa[propuesta.accion][0]}
                 </h4>
@@ -368,7 +368,7 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
         {/* Columna lateral */}
         <aside className="space-y-5">
           <section className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
-            <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-2">{T.datosDetectados}</h4>
+            <h4 className="text-xs font-bold text-marca uppercase tracking-widest mb-2">{T.datosDetectados}</h4>
             {vars.length === 0 ? (
               <p className="text-xs text-slate-500">{T.ningunDato}</p>
             ) : (
@@ -387,7 +387,7 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
           </section>
 
           <section className="p-4 bg-white border border-slate-200 rounded-xl">
-            <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-marca uppercase tracking-widest mb-2 flex items-center gap-1.5">
               {T.calidadTitulo} · {q.total}/5
               <Ayuda etiqueta={T.calidadTitulo}>{T.calidadAyuda}</Ayuda>
             </h4>
@@ -405,14 +405,14 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
           </section>
 
           <section className="p-4 bg-white border border-slate-200 rounded-xl">
-            <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-marca uppercase tracking-widest mb-2 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               {T.mejorarIa}
             </h4>
             {!config && (
               <p className="text-xs text-slate-500 mb-2">
                 {T.iaSinConfigurar2}{' '}
-                <button type="button" onClick={onConfigurarIa} className="font-semibold text-[#b8102a] underline cursor-pointer">
+                <button type="button" onClick={onConfigurarIa} className="font-semibold text-marca-enlace underline cursor-pointer">
                   {T.configurarIa}
                 </button>
               </p>
@@ -435,7 +435,7 @@ export function EditorPrompt({ borrador, onGuardar, onCerrar, T, config, onConfi
 
           {!!b.versiones?.length && (
             <section className="p-4 bg-white border border-slate-200 rounded-xl">
-              <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-marca uppercase tracking-widest mb-2 flex items-center gap-1.5">
                 <History className="w-3.5 h-3.5" />
                 {T.versiones}
               </h4>

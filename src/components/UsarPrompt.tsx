@@ -175,7 +175,7 @@ export function UsarPrompt({ p, onCerrar, T, recordados, recordar, onRecordar, o
         }
       }}
       titulo={p.titulo}
-      icono={<Play className="w-5 h-5 text-[#da291c] shrink-0" />}
+      icono={<Play className="w-5 h-5 text-marca shrink-0" />}
       cerrar={T.cerrar}
       ancho="max-w-6xl"
       pie={
@@ -186,7 +186,7 @@ export function UsarPrompt({ p, onCerrar, T, recordados, recordar, onRecordar, o
             onClick={() => (generando ? cancelar.current?.abort() : probar())}
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
-            {generando ? <Square className="w-4 h-4" /> : <Sparkles className="w-4 h-4 text-[#da291c]" />}
+            {generando ? <Square className="w-4 h-4" /> : <Sparkles className="w-4 h-4 text-marca" />}
             {generando ? T.detener : T.probar}
           </button>
           <button type="button" onClick={copiar} className="flex items-center gap-1.5 px-6 py-2 rounded-lg text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
@@ -198,7 +198,7 @@ export function UsarPrompt({ p, onCerrar, T, recordados, recordar, onRecordar, o
     >
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6">
         <section aria-labelledby="titulo-datos" className="space-y-4">
-          <h3 id="titulo-datos" className="text-xs font-bold text-[#da291c] uppercase tracking-widest">
+          <h3 id="titulo-datos" className="text-xs font-bold text-marca uppercase tracking-widest">
             {T.datosRellenar}
           </h3>
           {p.descripcion && <p className="text-sm text-slate-600 -mt-2">{p.descripcion}</p>}
@@ -225,7 +225,7 @@ export function UsarPrompt({ p, onCerrar, T, recordados, recordar, onRecordar, o
         </section>
 
         <section aria-labelledby="titulo-final" className="space-y-3 min-w-0">
-          <h3 id="titulo-final" className="text-xs font-bold text-[#da291c] uppercase tracking-widest">
+          <h3 id="titulo-final" className="text-xs font-bold text-marca uppercase tracking-widest">
             {T.textoFinal}
           </h3>
           {faltan.length > 0 && (
@@ -275,7 +275,7 @@ export function UsarPrompt({ p, onCerrar, T, recordados, recordar, onRecordar, o
       {(respuesta || generando || errorIa) && (
         <section ref={zonaRespuesta} aria-labelledby="titulo-respuesta" className="mt-6 pt-6 border-t border-slate-200 space-y-3 scroll-mt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 id="titulo-respuesta" className="text-xs font-bold text-[#da291c] uppercase tracking-widest flex items-center gap-2">
+            <h3 id="titulo-respuesta" className="text-xs font-bold text-marca uppercase tracking-widest flex items-center gap-2">
               {generando && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {T.respuesta}
               {config && <span className="normal-case tracking-normal font-medium text-slate-400">· {config.modelo}</span>}

@@ -1,4 +1,4 @@
-// Prompt o colección de prompts en Word con el diseño de los informes de MencIA y del justificante de la Calculadora LCSP:
+// Prompt o colección de prompts en Word con el diseño de la marca de la aplicación:
 // logotipo en la cabecera, banda de título en rojo oscuro, títulos con filete rojo, tablas con cabecera roja y pie
 // con «Página X de Y».
 import {
@@ -23,7 +23,8 @@ import {
 } from 'docx';
 import { marked } from 'marked';
 
-import { GRIS, OSCURO, ROJO, ROJO_OSCURO, ROSA_SUAVE, logoMencia, textosDocumento, type Logo } from './marca.js';
+import { MARCA } from '../marca';
+import { GRIS, OSCURO, ACENTO, MARCA_OSCURO, MARCA_SUAVE, logoDocumento, textosDocumento, type Logo } from './marca.js';
 
 const FUENTE = 'Arial';
 const SIN_BORDE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
@@ -46,8 +47,8 @@ function trozos(tokens: any[], f: Formato = {}): Array<TextRun | ExternalHyperli
   for (const t of tokens) {
     const g = { ...f, ...(t.type === 'strong' ? { bold: true } : {}), ...(t.type === 'em' ? { italics: true, color: f.color ?? GRIS } : {}) };
     if (t.type === 'link' && /^https?:\/\//.test(t.href ?? ''))
-      runs.push(new ExternalHyperlink({ link: t.href, children: [new TextRun({ text: t.text, font: FUENTE, ...g, color: ROJO, underline: {} })] }));
-    else if (t.type === 'link') runs.push(new TextRun({ text: t.text, font: FUENTE, ...g, color: ROJO }));
+      runs.push(new ExternalHyperlink({ link: t.href, children: [new TextRun({ text: t.text, font: FUENTE, ...g, color: ACENTO, underline: {} })] }));
+    else if (t.type === 'link') runs.push(new TextRun({ text: t.text, font: FUENTE, ...g, color: ACENTO }));
     else if (t.tokens?.length) runs.push(...trozos(t.tokens, g));
     else if (t.type === 'br') runs.push(new TextRun({ break: 1 }));
     else runs.push(new TextRun({ text: t.text ?? t.raw ?? '', font: FUENTE, ...g }));
@@ -64,7 +65,7 @@ function tabla(t: any): Table {
       children: t.header.map(
         (c: any) =>
           new TableCell({
-            shading: { fill: ROJO_OSCURO, type: ShadingType.CLEAR, color: 'auto' },
+            shading: { fill: MARCA_OSCURO, type: ShadingType.CLEAR, color: 'auto' },
             margins: { top: 80, bottom: 80, left: 100, right: 100 },
             borders: { top: celdaBorde, bottom: celdaBorde, left: celdaBorde, right: celdaBorde },
             children: [new Paragraph({ children: [new TextRun({ text: c.text, bold: true, color: 'FFFFFF', size: 18, font: FUENTE })] })],
@@ -113,8 +114,8 @@ export function cuerpoDocx(markdown: string): Array<Paragraph | Table> {
           heading: t.depth <= 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3,
           pageBreakBefore: /^PARTE [BC]/i.test(texto),
           spacing: { before: 320, after: 140 },
-          children: [new TextRun({ text: texto, bold: true, size: t.depth <= 2 ? 24 : 21, color: t.depth <= 2 ? ROJO_OSCURO : OSCURO, font: FUENTE })],
-          ...(t.depth <= 2 ? { border: { bottom: { color: ROJO, space: 4, style: BorderStyle.SINGLE, size: 6 } } } : {}),
+          children: [new TextRun({ text: texto, bold: true, size: t.depth <= 2 ? 24 : 21, color: t.depth <= 2 ? MARCA_OSCURO : OSCURO, font: FUENTE })],
+          ...(t.depth <= 2 ? { border: { bottom: { color: ACENTO, space: 4, style: BorderStyle.SINGLE, size: 6 } } } : {}),
         })
       );
     } else if (t.type === 'paragraph') {
@@ -128,10 +129,10 @@ export function cuerpoDocx(markdown: string): Array<Paragraph | Table> {
     } else if (t.type === 'blockquote') {
       salida.push(
         new Paragraph({
-          children: trozos(t.tokens?.[0]?.tokens ?? [{ type: 'text', text: t.text }], { color: ROJO_OSCURO }),
+          children: trozos(t.tokens?.[0]?.tokens ?? [{ type: 'text', text: t.text }], { color: MARCA_OSCURO }),
           spacing: { before: 140, after: 140 },
           indent: { left: convertMillimetersToTwip(5), right: convertMillimetersToTwip(5) },
-          border: { left: { color: ROJO, style: BorderStyle.SINGLE, size: 24, space: 10 } },
+          border: { left: { color: ACENTO, style: BorderStyle.SINGLE, size: 24, space: 10 } },
         })
       );
     } else if (t.type === 'hr') {
@@ -151,16 +152,16 @@ function banda(titulo: string, pie: string, aplicacion: string): Table {
       new TableRow({
         children: [
           new TableCell({
-            shading: { fill: ROJO_OSCURO, type: ShadingType.CLEAR, color: 'auto' },
+            shading: { fill: MARCA_OSCURO, type: ShadingType.CLEAR, color: 'auto' },
             margins: { top: 260, bottom: 260, left: 300, right: 300 },
             borders: { top: SIN_BORDE, bottom: SIN_BORDE, left: SIN_BORDE, right: SIN_BORDE },
             children: [
               new Paragraph({
                 spacing: { after: 60 },
-                children: [new TextRun({ text: aplicacion, bold: true, size: 16, color: ROSA_SUAVE, font: FUENTE, characterSpacing: 20 })],
+                children: [new TextRun({ text: aplicacion, bold: true, size: 16, color: MARCA_SUAVE, font: FUENTE, characterSpacing: 20 })],
               }),
               new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: titulo, bold: true, size: 30, color: 'FFFFFF', font: FUENTE })] }),
-              new Paragraph({ children: [new TextRun({ text: pie, size: 17, color: ROSA_SUAVE, font: FUENTE })] }),
+              new Paragraph({ children: [new TextRun({ text: pie, size: 17, color: MARCA_SUAVE, font: FUENTE })] }),
             ],
           }),
         ],
@@ -171,13 +172,13 @@ function banda(titulo: string, pie: string, aplicacion: string): Table {
 
 export async function exportToDocx(markdown: string, op: OpcionesWord = {}): Promise<Blob> {
   const { gl, titulo, aplicacion, pieBanda: pie, piePagina } = textosDocumento(op.idioma, op.titulo, op.subtitulo);
-  const logo = op.logo !== undefined ? op.logo : await logoMencia();
+  const logo = op.logo !== undefined ? op.logo : await logoDocumento();
   const altoCabecera = 22;
 
   const doc = new Document({
     title: titulo,
     subject: 'Almacén de Prompts',
-    creator: gl ? 'Almacén de Prompts · MencIA · Deputación de Lugo' : 'Almacén de Prompts · MencIA · Diputación de Lugo',
+    creator: MARCA.creador[gl ? 'gallego' : 'castellano'],
     styles: { default: { document: { run: { font: FUENTE, size: 21, color: OSCURO }, paragraph: { spacing: { line: 276 } } } } },
     sections: [
       {
@@ -192,10 +193,10 @@ export async function exportToDocx(markdown: string, op: OpcionesWord = {}): Pro
               new Paragraph({
                 border: { bottom: { color: 'DCE2DF', space: 6, style: BorderStyle.SINGLE, size: 6 } },
                 children: [
-                  // Solo el logotipo de MencIA (ya dice «Deputación de Lugo»)
+                  // Solo el logotipo
                   logo
-                    ? new ImageRun({ type: 'png', data: logo.bytes, transformation: { width: Math.round(altoCabecera / logo.proporcion), height: altoCabecera }, altText: { name: 'MencIA', title: 'MencIA', description: 'MencIA, Estratexia de Intelixencia Artificial da Deputación de Lugo' } })
-                    : new TextRun({ text: 'MencIA', bold: true, color: ROJO, size: 22, font: FUENTE }),
+                    ? new ImageRun({ type: 'png', data: logo.bytes, transformation: { width: Math.round(altoCabecera / logo.proporcion), height: altoCabecera }, altText: { name: MARCA.nombre, title: MARCA.nombre, description: MARCA.logoAlt } })
+                    : new TextRun({ text: MARCA.nombre, bold: true, color: ACENTO, size: 22, font: FUENTE }),
                 ],
               }),
             ],

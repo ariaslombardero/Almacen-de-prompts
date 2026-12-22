@@ -4,6 +4,7 @@ import { memo } from 'react';
 import type { Textos } from '../lib/i18n';
 import { esDeBiblioteca, type Prompt } from '../lib/tipos';
 import { cn } from '../lib/utils';
+import { MARCA } from '../marca';
 import { trozos, variables } from '../lib/variables';
 import { Menu, type Opcion } from './Menu';
 
@@ -52,12 +53,12 @@ export const TarjetaPrompt = memo(function TarjetaPrompt({ p, T, favorito, veces
   ];
 
   return (
-    <article className="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex flex-col gap-3">
-      <div className="flex items-start justify-between gap-2">
+    <article className="group bg-white border border-marca-oscuro rounded-[10px] shadow-sm hover:shadow-md transition-shadow flex flex-col">
+      <div className="flex items-center justify-between gap-2 px-4 py-2 bg-marca-banda rounded-t-[9px] border-b border-marca-borde">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-600 truncate">{T.areas[p.area]}</span>
-          {deBiblioteca && <span className="px-2 py-0.5 rounded-full bg-red-50 text-[11px] font-semibold text-[#b8102a]">MencIA</span>}
-          {p.origen && <span className="px-2 py-0.5 rounded-full bg-red-50/60 text-[11px] font-medium text-[#b8102a]" title={T.adaptado}>{T.adaptado}</span>}
+          <span className="px-2 py-0.5 rounded-full bg-white border border-marca-borde text-[11px] font-semibold text-marca-oscuro truncate">{T.areas[p.area]}</span>
+          {deBiblioteca && <span className="px-2 py-0.5 rounded-full bg-marca text-[11px] font-semibold text-white">{MARCA.etiquetaTarjeta}</span>}
+          {p.origen && <span className="px-2 py-0.5 rounded-full bg-white/70 border border-marca-borde text-[11px] font-medium text-marca-oscuro" title={T.adaptado}>{T.adaptado}</span>}
         </div>
         <button
           type="button"
@@ -65,15 +66,16 @@ export const TarjetaPrompt = memo(function TarjetaPrompt({ p, T, favorito, veces
           aria-pressed={favorito}
           aria-label={favorito ? T.quitarFavorito : T.anadirFavorito}
           title={favorito ? T.quitarFavorito : T.anadirFavorito}
-          className="p-1.5 -m-1.5 rounded-full hover:bg-slate-100 cursor-pointer shrink-0"
+          className="p-1.5 -m-1.5 rounded-full hover:bg-white/60 cursor-pointer shrink-0"
         >
-          <Star className={cn('w-4.5 h-4.5', favorito ? 'fill-amber-400 text-amber-500' : 'text-slate-400')} />
+          <Star className={cn('w-4.5 h-4.5', favorito ? 'fill-amber-400 text-amber-500' : 'text-slate-500')} />
         </button>
       </div>
 
+      <div className="p-4 flex flex-col gap-3 flex-1">
       <div className="min-w-0">
         <h3 className="font-bold text-slate-900 leading-snug">
-          <button type="button" onClick={() => onUsar(p)} className="text-left hover:text-[#b8102a] cursor-pointer">
+          <button type="button" onClick={() => onUsar(p)} className="text-left hover:text-marca-enlace cursor-pointer">
             {p.titulo}
           </button>
         </h3>
@@ -108,6 +110,7 @@ export const TarjetaPrompt = memo(function TarjetaPrompt({ p, T, favorito, veces
             {T.usar}
           </button>
         </div>
+      </div>
       </div>
     </article>
   );
